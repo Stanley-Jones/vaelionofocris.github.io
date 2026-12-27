@@ -7,6 +7,16 @@
 <link rel="icon" href="data:," />
 <title>Vaelion of Ocris — The Witness Cycle</title>
 <meta name="description" content="Vaelion of Ocris — The Witness Cycle. Free books to read online: The Hunger to Speak, The Mindless Cruelty, The Hungry Supreme, The Empty One, The Moderator. Where silence becomes mercy — and mercy becomes death." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Vaelion of Ocris" />
+<meta property="og:title" content="Vaelion of Ocris — The Witness Cycle" />
+<meta property="og:description" content="Free books to read online. Every silence remembers the shape of a voice. Begin with The Hunger to Speak — no account, no barrier between the book and its reader." />
+<meta property="og:url" content="https://vaelionofocris.com/" />
+<meta property="og:image" content="https://vaelionofocris.com/images/The_Witness_Cycle.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Vaelion of Ocris — The Witness Cycle" />
+<meta name="twitter:description" content="Free books to read online. Every silence remembers the shape of a voice. Begin with The Hunger to Speak — no account, no barrier between the book and its reader." />
+<meta name="twitter:image" content="https://vaelionofocris.com/images/The_Witness_Cycle.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet" />
@@ -225,6 +235,58 @@
   details.essay-item[open] summary::after{content:" — close"}
   details.essay-item .essay{margin-top:1.2rem}
 
+  /* ---------- picture gallery ---------- */
+  .gallery-tools{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;margin-bottom:1rem}
+  .gallery-filter{background:none;border:1px solid var(--line);color:var(--bone-dim);font-family:var(--serif);font-size:1rem;padding:.48rem 1rem;border-radius:2px;cursor:pointer}
+  .gallery-filter:hover{color:var(--candle-soft);border-color:rgba(217,164,65,.55)}
+  .gallery-filter.active{background:var(--candle);border-color:var(--candle);color:#14100a;font-weight:600}
+  .gallery-count{margin-left:auto;color:var(--faint);font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase}
+  .gallery-hint{color:var(--muted);font-style:italic;margin-bottom:3rem}
+  .gallery-group{margin-top:3.8rem}
+  .gallery-group:first-of-type{margin-top:0}
+  .gallery-group-head{display:flex;align-items:end;justify-content:space-between;gap:2rem;border-top:1px solid var(--line);padding-top:1.6rem;margin-bottom:1.8rem}
+  .gallery-group-head .over{font-family:var(--mono);font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--candle);margin-bottom:.55rem}
+  .gallery-group-head h2{font-size:clamp(2rem,4.5vw,2.9rem)}
+  .gallery-group-head p{color:var(--bone-dim);max-width:38ch;margin:0}
+  .gallery-grid{columns:3;column-gap:1.6rem}
+  .gallery-card{background:var(--panel);border:1px solid var(--line-soft);margin:0 0 1.6rem;overflow:hidden;break-inside:avoid}
+  .gallery-card[hidden],.gallery-group[hidden]{display:none}
+  .gallery-open{display:block;width:100%;min-height:11rem;padding:0;border:0;background:linear-gradient(165deg,var(--panel2),#080706 75%);cursor:zoom-in;overflow:hidden;color:var(--muted);font-family:var(--serif);font-style:italic}
+  .gallery-open img{width:100%;height:auto;min-height:11rem;object-fit:cover;transition:opacity .25s ease,filter .25s ease}
+  .gallery-open:hover img,.gallery-open:focus-visible img{opacity:.92;filter:brightness(1.06)}
+  .gallery-open:focus-visible,.gallery-filter:focus-visible,.lightbox button:focus-visible{outline:2px solid var(--candle);outline-offset:3px}
+  .gallery-caption{padding:1.25rem 1.3rem 1.4rem}
+  .gallery-source{font-family:var(--mono);font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:.55rem}
+  .gallery-caption h3{font-size:1.55rem;margin-bottom:.45rem}
+  .gallery-quote{font-family:var(--display);font-size:1.18rem;font-style:italic;line-height:1.35;color:var(--candle-soft);margin-bottom:.75rem}
+  .gallery-caption p:last-child{color:var(--bone-dim);margin:0}
+  @media (max-width:980px){ .gallery-grid{columns:2} }
+  @media (max-width:700px){
+    .gallery-count{width:100%;margin-left:0}
+    .gallery-group-head{display:block}
+    .gallery-group-head p{margin-top:.7rem}
+    .gallery-grid{columns:1}
+    .gallery-card{margin-bottom:1.35rem}
+  }
+  body.lightbox-open{overflow:hidden}
+  .lightbox{position:fixed;inset:0;z-index:100;display:none;background:rgba(5,4,3,.96);padding:max(1rem,env(safe-area-inset-top,0px)) 1rem max(1rem,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  .lightbox.open{display:grid;grid-template-columns:3.4rem minmax(0,1fr) 3.4rem;align-items:center;gap:.75rem}
+  .lightbox figure{margin:0;min-width:0;text-align:center}
+  .lightbox img{width:auto;max-width:100%;max-height:calc(100dvh - 10.5rem);margin:0 auto;object-fit:contain;border:1px solid var(--line);box-shadow:0 24px 70px rgba(0,0,0,.65)}
+  .lightbox figcaption{max-width:46rem;margin:.9rem auto 0;color:var(--bone-dim)}
+  .lightbox figcaption strong{font-family:var(--display);font-size:1.45rem;color:var(--bone);margin-right:.6rem}
+  .lightbox figcaption span{font-style:italic;color:var(--candle-soft)}
+  .lightbox button{background:rgba(22,19,16,.88);border:1px solid var(--line);color:var(--bone);font-family:var(--serif);cursor:pointer;border-radius:2px}
+  .lightbox button:hover{color:var(--candle-soft);border-color:rgba(217,164,65,.6)}
+  .lightbox-nav{width:3.4rem;height:3.4rem;font-size:1.7rem;line-height:1}
+  .lightbox-close{position:absolute;top:max(1rem,env(safe-area-inset-top,0px));right:1rem;padding:.45rem .9rem;z-index:2}
+  @media (max-width:700px){
+    .lightbox.open{grid-template-columns:2.7rem minmax(0,1fr) 2.7rem;gap:.35rem;padding-left:.5rem;padding-right:.5rem}
+    .lightbox-nav{width:2.7rem;height:2.7rem}
+    .lightbox img{max-height:calc(100dvh - 12rem)}
+    .lightbox figcaption{font-size:.98rem}
+  }
+
   footer.site{border-top:1px solid var(--line-soft);background:var(--bg2);padding:3.2rem 0 2.6rem;margin-top:0}
   .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2.4rem}
   footer.site h4{font-family:var(--mono);font-weight:400;font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:var(--faint);margin:0 0 1rem}
@@ -249,6 +311,7 @@
       <a href="#/library" data-nav="library">Free Books</a>
       <a href="#/cycle" data-nav="cycle">The Witness Cycle</a>
       <a href="#/fragments" data-nav="fragments">Fragments</a>
+      <a href="#/gallery" data-nav="gallery">Picture Gallery</a>
       <a href="#/manifesto" data-nav="manifesto">Manifesto</a>
       <a href="#/about" data-nav="about">About</a>
     </nav>
@@ -6705,6 +6768,410 @@ Silence authenticated.</div>
   </section>
 </section>
 
+<!-- ================= PICTURE GALLERY ================= -->
+<section class="page" data-route="gallery">
+  <div class="page-head">
+    <div class="wrap">
+      <p class="over">Images from the books</p>
+      <h1>Picture Gallery</h1>
+      <p class="lede">Some fragments arrive as sentences. Others arrive as a mask in the ash, a ledger opened by candlelight, a city that agreed to disappear politely. Forty pictures from the first two books of The Witness Cycle — the faces, streets and rooms the words were written to remember.</p>
+    </div>
+  </div>
+  <section class="block">
+    <div class="wrap">
+      <div class="gallery-tools" role="group" aria-label="Filter pictures by book">
+        <button class="gallery-filter active" type="button" data-gallery-filter="all" aria-pressed="true">All pictures</button>
+        <button class="gallery-filter" type="button" data-gallery-filter="crack" aria-pressed="false">The Crack in the Mask</button>
+        <button class="gallery-filter" type="button" data-gallery-filter="unwritten" aria-pressed="false">The Unwritten Path</button>
+        <span class="gallery-count" id="galleryCount" aria-live="polite">40 pictures</span>
+      </div>
+      <p class="gallery-hint">Select any picture to see it full-frame.</p>
+
+      <div class="gallery-group" data-gallery-group="crack">
+        <div class="gallery-group-head">
+          <div>
+            <p class="over">Book II · Coming soon</p>
+            <h2>The Crack in the Mask</h2>
+          </div>
+          <p>Lom — ash, masks, doors and names. How is truth silenced? <a href="#/book/crack-in-the-mask">Look behind the door</a>.</p>
+        </div>
+        <div class="gallery-grid">
+          <figure class="gallery-card" data-gallery-card="crack">
+            <button class="gallery-open" type="button" aria-label="Enlarge The Square of the Veil"><img src="images/gallery/the-square-of-the-veil.webp" alt="The Square of the Veil — Where the city gathers to forget, in rows, in silence, under the Obelisk." loading="lazy" decoding="async" /></button>
+            <figcaption class="gallery-caption">
+              <p class="gallery-source">From The Crack in the Mask</p>
+              <h3>The Square of the Veil</h3>
+              <p class="gallery-desc">Where the city gathers to forget, in rows, in silence, under the Obelisk.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-gallery-card="crack">
+            <button class="gallery-open" type="button" aria-label="Enlarge Hold Fast"><img src="images/gallery/hold-fast.webp" alt="Hold Fast — A mother teaches her child the Litany — and changes the words, just a little." loading="lazy" decoding="async" /></button>
+            <figcaption class="gallery-caption">
+              <p class="gallery-source">From The Crack in the Mask</p>
+              <h3>Hold Fast</h3>
+              <p class="gallery-desc">A mother teaches her child the Litany — and changes the words, just a little.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-gallery-card="crack">
+            <button class="gallery-open" type="button" aria-label="Enlarge Cael"><img src="images/gallery/cael.webp" alt="Cael — The one whose mask cracked, and who did not repair it." loading="lazy" decoding="async" /></button>
+            <figcaption class="gallery-caption">
+              <p class="gallery-source">From The Crack in the Mask</p>
+              <h3>Cael</h3>
+              <p class="gallery-desc">The one whose mask cracked, and who did not repair it.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-gallery-card="crack">
+            <button class="gallery-open" type="button" aria-label="Enlarge Children in the Square"><img src="images/gallery/children-in-the-square.webp" alt="Children in the Square — Kindness, before it is trained out of them." loading="lazy" decoding="async" /></button>
+            <figcaption class="gallery-caption">
+              <p class="gallery-source">From The Crack in the Mask</p>
+              <h3>Children in the Square</h3>
+              <p class="gallery-desc">Kindness, before it is trained out of them.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-gallery-card="crack">
+            <button class="gallery-open" type="button" aria-label="Enlarge Selyn"><img src="images/gallery/selyn.webp" alt="Selyn — Laughter is also a form of remembering." loading="lazy" decoding="async" /></button>
+            <figcaption class="gallery-caption">
+              <p class="gallery-source">From The Crack in the Mask</p>
+              <h3>Selyn</h3>
+              <p class="gallery-desc">Laughter is also a form of remembering.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-gallery-card="crack">
+            <button class="gallery-open" type="button" aria-label="Enlarge Liora"><img src="images/gallery/liora.webp" alt="Liora — She carries memory the way others carry water: carefully, and at a cost." loading="lazy" decoding="async" /></button>
+            <figcaption class="gallery-caption">
+              <p class="gallery-source">From The Crack in the Mask</p>
+              <h3>Liora</h3>
+              <p class="gallery-desc">She carries memory the way others carry water: carefully, and at a cost.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-gallery-card="crack">
+            <button class="gallery-open" type="button" aria-label="Enlarge Inquisitor Varek"><img src="images/gallery/inquisitor-varek.webp" alt="Inquisitor Varek — An antagonist formed by the same system that erased his mother." loading="lazy" decoding="async" /></button>
+            <figcaption class="gallery-caption">
+              <p class="gallery-source">From The Crack in the Mask</p>
+              <h3>Inquisitor Varek</h3>
+              <p class="gallery-desc">An antagonist formed by the same system that erased his mother.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-gallery-card="crack">
+            <button class="gallery-open" type="button" aria-label="Enlarge Varek, Masked"><img src="images/gallery/varek-masked.webp" alt="Varek, Masked — The face the city gave him, worn until it fit." loading="lazy" decoding="async" /></button>
+            <figcaption class="gallery-caption">
+              <p class="gallery-source">From The Crack in the Mask</p>
+              <h3>Varek, Masked</h3>
+              <p class="gallery-desc">The face the city gave him, worn until it fit.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-gallery-card="crack">
+            <button class="gallery-open" type="button" aria-label="Enlarge The Hall of Unmasking"><img src="images/gallery/the-hall-of-unmasking.webp" alt="The Hall of Unmasking — Where faces are surrendered in the name of mercy." loading="lazy" decoding="async" /></button>
+            <figcaption class="gallery-caption">
+              <p class="gallery-source">From The Crack in the Mask</p>
+              <h3>The Hall of Unmasking</h3>
+              <p class="gallery-desc">Where faces are surrendered in the name of mercy.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-gallery-card="crack">
+            <button class="gallery-open" type="button" aria-label="Enlarge The Mask Market"><img src="images/gallery/the-mask-market.webp" alt="The Mask Market — Choose who you will be today. Someone else has already chosen for you." loading="lazy" decoding="async" /></button>
+            <figcaption class="gallery-caption">
+              <p class="gallery-source">From The Crack in the Mask</p>
+              <h3>The Mask Market</h3>
+              <p class="gallery-desc">Choose who you will be today. Someone else has already chosen for you.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-gallery-card="crack">
+            <button class="gallery-open" type="button" aria-label="Enlarge Mask Vendors"><img src="images/gallery/mask-vendors.webp" alt="Mask Vendors — Every face has a price. Every price has a face." loading="lazy" decoding="async" /></button>
+            <figcaption class="gallery-caption">
+              <p class="gallery-source">From The Crack in the Mask</p>
+              <h3>Mask Vendors</h3>
+              <p class="gallery-desc">Every face has a price. Every price has a face.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-gallery-card="crack">
+            <button class="gallery-open" type="button" aria-label="Enlarge The Citizens"><img src="images/gallery/the-citizens.webp" alt="The Citizens — They agreed to disappear politely." loading="lazy" decoding="async" /></button>
+            <figcaption class="gallery-caption">
+              <p class="gallery-source">From The Crack in the Mask</p>
+              <h3>The Citizens</h3>
+              <p class="gallery-desc">They agreed to disappear politely.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-gallery-card="crack">
+            <button class="gallery-open" type="button" aria-label="Enlarge The Elders"><img src="images/gallery/the-elders.webp" alt="The Elders — Keepers of the mercy that erases." loading="lazy" decoding="async" /></button>
+            <figcaption class="gallery-caption">
+              <p class="gallery-source">From The Crack in the Mask</p>
+              <h3>The Elders</h3>
+              <p class="gallery-desc">Keepers of the mercy that erases.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-gallery-card="crack">
+            <button class="gallery-open" type="button" aria-label="Enlarge The Wardens"><img src="images/gallery/the-wardens.webp" alt="The Wardens — To move is to be seen. To be seen is to be remembered by the wrong eyes." loading="lazy" decoding="async" /></button>
+            <figcaption class="gallery-caption">
+              <p class="gallery-source">From The Crack in the Mask</p>
+              <h3>The Wardens</h3>
+              <p class="gallery-desc">To move is to be seen. To be seen is to be remembered by the wrong eyes.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-gallery-card="crack">
+            <button class="gallery-open" type="button" aria-label="Enlarge The Alleys of Silence"><img src="images/gallery/the-alleys-of-silence.webp" alt="The Alleys of Silence — Streets where even footsteps apologize." loading="lazy" decoding="async" /></button>
+            <figcaption class="gallery-caption">
+              <p class="gallery-source">From The Crack in the Mask</p>
+              <h3>The Alleys of Silence</h3>
+              <p class="gallery-desc">Streets where even footsteps apologize.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-gallery-card="crack">
+            <button class="gallery-open" type="button" aria-label="Enlarge The Ash Bridge"><img src="images/gallery/the-ash-bridge.webp" alt="The Ash Bridge — Crossing what the city burned to forget." loading="lazy" decoding="async" /></button>
+            <figcaption class="gallery-caption">
+              <p class="gallery-source">From The Crack in the Mask</p>
+              <h3>The Ash Bridge</h3>
+              <p class="gallery-desc">Crossing what the city burned to forget.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-gallery-card="crack">
+            <button class="gallery-open" type="button" aria-label="Enlarge The Ash Yards"><img src="images/gallery/the-ash-yards.webp" alt="The Ash Yards — Where Selyn found colour, and buried it again." loading="lazy" decoding="async" /></button>
+            <figcaption class="gallery-caption">
+              <p class="gallery-source">From The Crack in the Mask</p>
+              <h3>The Ash Yards</h3>
+              <p class="gallery-desc">Where Selyn found colour, and buried it again.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-gallery-card="crack">
+            <button class="gallery-open" type="button" aria-label="Enlarge No Man&#x27;s Land of Ash"><img src="images/gallery/no-man-s-land-of-ash.webp" alt="No Man&#x27;s Land of Ash — Beyond the Veil, the world was never meant to be found." loading="lazy" decoding="async" /></button>
+            <figcaption class="gallery-caption">
+              <p class="gallery-source">From The Crack in the Mask</p>
+              <h3>No Man&#x27;s Land of Ash</h3>
+              <p class="gallery-desc">Beyond the Veil, the world was never meant to be found.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-gallery-card="crack">
+            <button class="gallery-open" type="button" aria-label="Enlarge Forest of Mirrored Leaves"><img src="images/gallery/forest-of-mirrored-leaves.webp" alt="Forest of Mirrored Leaves — Every leaf shows you the face you surrendered." loading="lazy" decoding="async" /></button>
+            <figcaption class="gallery-caption">
+              <p class="gallery-source">From The Crack in the Mask</p>
+              <h3>Forest of Mirrored Leaves</h3>
+              <p class="gallery-desc">Every leaf shows you the face you surrendered.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-gallery-card="crack">
+            <button class="gallery-open" type="button" aria-label="Enlarge The Garden of Erased Memories"><img src="images/gallery/the-garden-of-erased-memories.webp" alt="The Garden of Erased Memories — Something red still grows where names were removed." loading="lazy" decoding="async" /></button>
+            <figcaption class="gallery-caption">
+              <p class="gallery-source">From The Crack in the Mask</p>
+              <h3>The Garden of Erased Memories</h3>
+              <p class="gallery-desc">Something red still grows where names were removed.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-gallery-card="crack">
+            <button class="gallery-open" type="button" aria-label="Enlarge The Sanctuary of Broken Masks"><img src="images/gallery/the-sanctuary-of-broken-masks.webp" alt="The Sanctuary of Broken Masks — What is broken here is not thrown away. It is kept." loading="lazy" decoding="async" /></button>
+            <figcaption class="gallery-caption">
+              <p class="gallery-source">From The Crack in the Mask</p>
+              <h3>The Sanctuary of Broken Masks</h3>
+              <p class="gallery-desc">What is broken here is not thrown away. It is kept.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-gallery-card="crack">
+            <button class="gallery-open" type="button" aria-label="Enlarge The Wall of Echoes"><img src="images/gallery/the-wall-of-echoes.webp" alt="The Wall of Echoes — Names scratched by stubborn hands. One erased so cleanly, even the groove was gone." loading="lazy" decoding="async" /></button>
+            <figcaption class="gallery-caption">
+              <p class="gallery-source">From The Crack in the Mask</p>
+              <h3>The Wall of Echoes</h3>
+              <p class="gallery-desc">Names scratched by stubborn hands. One erased so cleanly, even the groove was gone.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-gallery-card="crack">
+            <button class="gallery-open" type="button" aria-label="Enlarge The River of Whispers"><img src="images/gallery/the-river-of-whispers.webp" alt="The River of Whispers — The water remembers what the city forbade." loading="lazy" decoding="async" /></button>
+            <figcaption class="gallery-caption">
+              <p class="gallery-source">From The Crack in the Mask</p>
+              <h3>The River of Whispers</h3>
+              <p class="gallery-desc">The water remembers what the city forbade.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-gallery-card="crack">
+            <button class="gallery-open" type="button" aria-label="Enlarge The Memory Furnaces"><img src="images/gallery/the-memory-furnaces.webp" alt="The Memory Furnaces — Forgetting, done properly, requires fire." loading="lazy" decoding="async" /></button>
+            <figcaption class="gallery-caption">
+              <p class="gallery-source">From The Crack in the Mask</p>
+              <h3>The Memory Furnaces</h3>
+              <p class="gallery-desc">Forgetting, done properly, requires fire.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-gallery-card="crack">
+            <button class="gallery-open" type="button" aria-label="Enlarge The Urn Repositories"><img src="images/gallery/the-urn-repositories.webp" alt="The Urn Repositories — Ash, catalogued. Grief, shelved." loading="lazy" decoding="async" /></button>
+            <figcaption class="gallery-caption">
+              <p class="gallery-source">From The Crack in the Mask</p>
+              <h3>The Urn Repositories</h3>
+              <p class="gallery-desc">Ash, catalogued. Grief, shelved.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-gallery-card="crack">
+            <button class="gallery-open" type="button" aria-label="Enlarge The Shadow Child"><img src="images/gallery/the-shadow-child.webp" alt="The Shadow Child — Small hands draw what adults are forbidden to say." loading="lazy" decoding="async" /></button>
+            <figcaption class="gallery-caption">
+              <p class="gallery-source">From The Crack in the Mask</p>
+              <h3>The Shadow Child</h3>
+              <p class="gallery-desc">Small hands draw what adults are forbidden to say.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-gallery-card="crack">
+            <button class="gallery-open" type="button" aria-label="Enlarge The Well of Echoes"><img src="images/gallery/the-well-of-echoes.webp" alt="The Well of Echoes — Speak into it, and something older answers." loading="lazy" decoding="async" /></button>
+            <figcaption class="gallery-caption">
+              <p class="gallery-source">From The Crack in the Mask</p>
+              <h3>The Well of Echoes</h3>
+              <p class="gallery-desc">Speak into it, and something older answers.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-gallery-card="crack">
+            <button class="gallery-open" type="button" aria-label="Enlarge The Forbidden Archives"><img src="images/gallery/the-forbidden-archives.webp" alt="The Forbidden Archives — Truth, filed where no one is allowed to read it." loading="lazy" decoding="async" /></button>
+            <figcaption class="gallery-caption">
+              <p class="gallery-source">From The Crack in the Mask</p>
+              <h3>The Forbidden Archives</h3>
+              <p class="gallery-desc">Truth, filed where no one is allowed to read it.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="gallery-group" data-gallery-group="unwritten">
+        <div class="gallery-group-head">
+          <div>
+            <p class="over">Book I · Coming soon</p>
+            <h2>The Unwritten Path</h2>
+          </div>
+          <p>The White Square, the Archive, the ledger. How is truth written? <a href="#/book/unwritten-path">Look behind the door</a>.</p>
+        </div>
+        <div class="gallery-grid">
+          <figure class="gallery-card" data-gallery-card="unwritten">
+            <button class="gallery-open" type="button" aria-label="Enlarge The White Square"><img src="images/gallery/the-white-square.webp" alt="The White Square — A city that writes its truth in ledgers and light." loading="lazy" decoding="async" /></button>
+            <figcaption class="gallery-caption">
+              <p class="gallery-source">From The Unwritten Path</p>
+              <h3>The White Square</h3>
+              <p class="gallery-desc">A city that writes its truth in ledgers and light.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-gallery-card="unwritten">
+            <button class="gallery-open" type="button" aria-label="Enlarge Edmund"><img src="images/gallery/edmund.webp" alt="Edmund — A man with a hat in his hands and a question he cannot file." loading="lazy" decoding="async" /></button>
+            <figcaption class="gallery-caption">
+              <p class="gallery-source">From The Unwritten Path</p>
+              <h3>Edmund</h3>
+              <p class="gallery-desc">A man with a hat in his hands and a question he cannot file.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-gallery-card="unwritten">
+            <button class="gallery-open" type="button" aria-label="Enlarge Eva"><img src="images/gallery/eva.webp" alt="Eva — She carries the book the way others carry evidence." loading="lazy" decoding="async" /></button>
+            <figcaption class="gallery-caption">
+              <p class="gallery-source">From The Unwritten Path</p>
+              <h3>Eva</h3>
+              <p class="gallery-desc">She carries the book the way others carry evidence.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-gallery-card="unwritten">
+            <button class="gallery-open" type="button" aria-label="Enlarge Registrar Hale"><img src="images/gallery/registrar-hale.webp" alt="Registrar Hale — Every truth must be registered. Hers is the hand that stamps it." loading="lazy" decoding="async" /></button>
+            <figcaption class="gallery-caption">
+              <p class="gallery-source">From The Unwritten Path</p>
+              <h3>Registrar Hale</h3>
+              <p class="gallery-desc">Every truth must be registered. Hers is the hand that stamps it.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-gallery-card="unwritten">
+            <button class="gallery-open" type="button" aria-label="Enlarge Petrov"><img src="images/gallery/petrov.webp" alt="Petrov — Maps, glyphs, and the patience of a man who reads both." loading="lazy" decoding="async" /></button>
+            <figcaption class="gallery-caption">
+              <p class="gallery-source">From The Unwritten Path</p>
+              <h3>Petrov</h3>
+              <p class="gallery-desc">Maps, glyphs, and the patience of a man who reads both.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-gallery-card="unwritten">
+            <button class="gallery-open" type="button" aria-label="Enlarge Vale"><img src="images/gallery/vale.webp" alt="Vale — He speaks as if the record were listening. It is." loading="lazy" decoding="async" /></button>
+            <figcaption class="gallery-caption">
+              <p class="gallery-source">From The Unwritten Path</p>
+              <h3>Vale</h3>
+              <p class="gallery-desc">He speaks as if the record were listening. It is.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-gallery-card="unwritten">
+            <button class="gallery-open" type="button" aria-label="Enlarge The Custodian"><img src="images/gallery/the-custodian.webp" alt="The Custodian — Keeper of what was written, and of what was not." loading="lazy" decoding="async" /></button>
+            <figcaption class="gallery-caption">
+              <p class="gallery-source">From The Unwritten Path</p>
+              <h3>The Custodian</h3>
+              <p class="gallery-desc">Keeper of what was written, and of what was not.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-gallery-card="unwritten">
+            <button class="gallery-open" type="button" aria-label="Enlarge The Archive"><img src="images/gallery/the-archive.webp" alt="The Archive — How is truth written? Here, by candlelight, one page at a time." loading="lazy" decoding="async" /></button>
+            <figcaption class="gallery-caption">
+              <p class="gallery-source">From The Unwritten Path</p>
+              <h3>The Archive</h3>
+              <p class="gallery-desc">How is truth written? Here, by candlelight, one page at a time.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-gallery-card="unwritten">
+            <button class="gallery-open" type="button" aria-label="Enlarge The Ledger, Open"><img src="images/gallery/the-ledger-open.webp" alt="The Ledger, Open — Two circles. One entry. No explanation." loading="lazy" decoding="async" /></button>
+            <figcaption class="gallery-caption">
+              <p class="gallery-source">From The Unwritten Path</p>
+              <h3>The Ledger, Open</h3>
+              <p class="gallery-desc">Two circles. One entry. No explanation.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-gallery-card="unwritten">
+            <button class="gallery-open" type="button" aria-label="Enlarge The Glyph System"><img src="images/gallery/the-glyph-system.webp" alt="The Glyph System — A language for what must not be said plainly." loading="lazy" decoding="async" /></button>
+            <figcaption class="gallery-caption">
+              <p class="gallery-source">From The Unwritten Path</p>
+              <h3>The Glyph System</h3>
+              <p class="gallery-desc">A language for what must not be said plainly.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-gallery-card="unwritten">
+            <button class="gallery-open" type="button" aria-label="Enlarge The Circle"><img src="images/gallery/the-circle.webp" alt="The Circle — Drawn once, it cannot be undrawn." loading="lazy" decoding="async" /></button>
+            <figcaption class="gallery-caption">
+              <p class="gallery-source">From The Unwritten Path</p>
+              <h3>The Circle</h3>
+              <p class="gallery-desc">Drawn once, it cannot be undrawn.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-gallery-card="unwritten">
+            <button class="gallery-open" type="button" aria-label="Enlarge The Chorus"><img src="images/gallery/the-chorus.webp" alt="The Chorus — Many voices, one inscription." loading="lazy" decoding="async" /></button>
+            <figcaption class="gallery-caption">
+              <p class="gallery-source">From The Unwritten Path</p>
+              <h3>The Chorus</h3>
+              <p class="gallery-desc">Many voices, one inscription.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+
 <!-- ================= MANIFESTO ================= -->
 <section class="page" data-route="manifesto">
   <div class="page-head">
@@ -6768,6 +7235,16 @@ Silence authenticated.</div>
 </section>
 </main>
 
+<div class="lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-hidden="true">
+  <button class="lightbox-close" type="button" id="lightboxClose">Close ×</button>
+  <button class="lightbox-nav" type="button" id="lightboxPrev" aria-label="Previous picture">‹</button>
+  <figure>
+    <img id="lightboxImage" alt="" />
+    <figcaption><strong id="lightboxTitle"></strong><span id="lightboxQuote"></span><div id="lightboxSource"></div></figcaption>
+  </figure>
+  <button class="lightbox-nav" type="button" id="lightboxNext" aria-label="Next picture">›</button>
+</div>
+
 <footer class="site">
   <div class="wrap">
     <div class="foot-grid">
@@ -6791,6 +7268,7 @@ Silence authenticated.</div>
           <li><a href="https://www.facebook.com/profile.php?id=61595455521158" target="_blank" rel="noopener">LOM on Facebook</a></li>
           <li><a href="https://www.facebook.com/profile.php?id=61597700468119" target="_blank" rel="noopener">The Beautiful Void on Facebook</a></li>
           <li><a href="#/fragments">Fragments &amp; essays</a></li>
+          <li><a href="#/gallery">Picture Gallery</a></li>
           <li><a href="#/manifesto">Manifesto</a></li>
           <li><a href="#/about">About the author</a></li>
         </ul>
@@ -6810,6 +7288,7 @@ Silence authenticated.</div>
     'library':'Free Books — Vaelion of Ocris',
     'cycle':'The Witness Cycle — Vaelion of Ocris',
     'fragments':'Fragments — Vaelion of Ocris',
+    'gallery':'Picture Gallery — Vaelion of Ocris',
     'manifesto':'Manifesto — Vaelion of Ocris',
     'about':'About — Vaelion of Ocris',
     'book/hunger-to-speak':'The Hunger to Speak — read free · Vaelion of Ocris',
@@ -6821,7 +7300,7 @@ Silence authenticated.</div>
     'book/unwritten-path':'The Unwritten Path — coming soon · Vaelion of Ocris',
     'book/crack-in-the-mask':'The Crack in the Mask — coming soon · Vaelion of Ocris'
   };
-  var navFor = {'home':'home','library':'library','cycle':'cycle','fragments':'fragments','manifesto':'manifesto','about':'about'};
+  var navFor = {'home':'home','library':'library','cycle':'cycle','fragments':'fragments','gallery':'gallery','manifesto':'manifesto','about':'about'};
   function route(){
     var h = location.hash.replace(/^#\/?/,'');
     if(!h) h = 'home';
@@ -6836,6 +7315,7 @@ Silence authenticated.</div>
       links[j].classList.toggle('active', links[j].getAttribute('data-nav')===navKey);
     }
     document.title = titles[h];
+    closeLightbox(false);
     document.getElementById('mainNav').classList.remove('open');
     document.getElementById('menuBtn').setAttribute('aria-expanded','false');
     window.scrollTo(0,0);
@@ -6911,6 +7391,93 @@ Silence authenticated.</div>
   }
   window.addEventListener('scroll', updateProgress, {passive:true});
   window.addEventListener('resize', updateProgress);
+
+
+  // Picture gallery: filter by book + lightbox with prev/next
+  var galleryCards = Array.prototype.slice.call(document.querySelectorAll('[data-gallery-card]'));
+  var galleryGroups = Array.prototype.slice.call(document.querySelectorAll('[data-gallery-group]'));
+  var galleryFilters = Array.prototype.slice.call(document.querySelectorAll('[data-gallery-filter]'));
+  var galleryCount = document.getElementById('galleryCount');
+  var lightbox = document.getElementById('galleryLightbox');
+  var lightboxImage = document.getElementById('lightboxImage');
+  var lightboxTitle = document.getElementById('lightboxTitle');
+  var lightboxQuote = document.getElementById('lightboxQuote');
+  var lightboxSource = document.getElementById('lightboxSource');
+  var lightboxIndex = -1;
+  var lastGalleryFocus = null;
+
+  function visibleGalleryCards(){
+    return galleryCards.filter(function(c){ return !c.hidden; });
+  }
+  function applyGalleryFilter(key){
+    var shown = 0;
+    galleryCards.forEach(function(c){
+      c.hidden = !(key === 'all' || c.getAttribute('data-gallery-card') === key);
+      if(!c.hidden) shown++;
+    });
+    galleryGroups.forEach(function(g){
+      g.hidden = !(key === 'all' || g.getAttribute('data-gallery-group') === key);
+    });
+    galleryFilters.forEach(function(b){
+      var on = b.getAttribute('data-gallery-filter') === key;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if(galleryCount) galleryCount.textContent = shown + (shown === 1 ? ' picture' : ' pictures');
+  }
+  galleryFilters.forEach(function(b){
+    b.addEventListener('click', function(){ applyGalleryFilter(b.getAttribute('data-gallery-filter')); });
+  });
+
+  function showLightbox(card){
+    var img = card.querySelector('img');
+    var title = card.querySelector('h3');
+    var desc = card.querySelector('.gallery-desc');
+    var source = card.querySelector('.gallery-source');
+    lightboxImage.src = img.getAttribute('src');
+    lightboxImage.alt = img.getAttribute('alt') || '';
+    lightboxTitle.textContent = title ? title.textContent : '';
+    lightboxQuote.textContent = desc ? desc.textContent : '';
+    lightboxSource.textContent = source ? source.textContent : '';
+    lightboxIndex = visibleGalleryCards().indexOf(card);
+  }
+  function openLightbox(card, trigger){
+    lastGalleryFocus = trigger || null;
+    showLightbox(card);
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('lightbox-open');
+    document.getElementById('lightboxClose').focus();
+  }
+  function closeLightbox(restoreFocus){
+    if(!lightbox || !lightbox.classList.contains('open')) return;
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('lightbox-open');
+    lightboxImage.removeAttribute('src');
+    lightboxIndex = -1;
+    if(restoreFocus !== false && lastGalleryFocus) lastGalleryFocus.focus();
+  }
+  function stepLightbox(delta){
+    var list = visibleGalleryCards();
+    if(!list.length) return;
+    var next = (lightboxIndex + delta + list.length) % list.length;
+    showLightbox(list[next]);
+  }
+  galleryCards.forEach(function(card){
+    var btn = card.querySelector('.gallery-open');
+    if(btn) btn.addEventListener('click', function(){ openLightbox(card, btn); });
+  });
+  document.getElementById('lightboxClose').addEventListener('click', function(){ closeLightbox(true); });
+  document.getElementById('lightboxPrev').addEventListener('click', function(){ stepLightbox(-1); });
+  document.getElementById('lightboxNext').addEventListener('click', function(){ stepLightbox(1); });
+  lightbox.addEventListener('click', function(e){ if(e.target === lightbox) closeLightbox(true); });
+  document.addEventListener('keydown', function(e){
+    if(!lightbox.classList.contains('open')) return;
+    if(e.key === 'Escape') closeLightbox(true);
+    else if(e.key === 'ArrowLeft') stepLightbox(-1);
+    else if(e.key === 'ArrowRight') stepLightbox(1);
+  });
 
   route();
 })();
