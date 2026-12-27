@@ -243,6 +243,15 @@
   details.essay-item[open] summary::after{content:" — close"}
   details.essay-item .essay{margin-top:1.2rem}
 
+  /* about: the beginning */
+  section.block.beginning{padding-bottom:1.2rem}
+  section.block.about-bio{padding-top:1.6rem}
+  .beginning .over{font-family:var(--mono);font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--candle);margin-bottom:.7rem}
+  .beginning .essay h2{margin-top:0;font-size:clamp(2rem,4.5vw,2.9rem)}
+  .beginning-figure{margin:2.2rem auto;max-width:36rem}
+  .beginning-figure img{width:100%;height:auto;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.6)}
+  .beginning .essay blockquote{margin-bottom:.4rem}
+
   /* ---------- picture gallery ---------- */
   .gallery-tools{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;margin-bottom:1rem}
   .gallery-filter{background:none;border:1px solid var(--line);color:var(--bone-dim);font-family:var(--serif);font-size:1rem;padding:.48rem 1rem;border-radius:2px;cursor:pointer}
@@ -7818,7 +7827,20 @@ Silence authenticated.</div>
       <p class="lede">He prefers to let the work speak for itself. This page is the exception — briefly.</p>
     </div>
   </div>
-  <section class="block">
+  <section class="block beginning">
+    <div class="narrow">
+      <div class="essay">
+        <p class="over">The first work</p>
+        <h2>The Beginning</h2>
+        <p class="lead">Before the books. Before the Witness. Before the name Vaelion. There was this. Written years ago, before the age of AI — published nowhere, read by no one, until now.</p>
+        <figure class="beginning-figure">
+          <img src="images/gallery/the-beginning.webp" alt="The first essay of Vaelion of Ocris" loading="lazy" decoding="async" />
+        </figure>
+        <blockquote>“I choose to think you don't exist. The opposite — it grieves me.”</blockquote>
+      </div>
+    </div>
+  </section>
+  <section class="block about-bio">
     <div class="narrow">
       <div class="essay">
         <p>Vaelion of Ocris is a Bulgarian author of literary speculative and philosophical fiction. His work stems from a period of personal re-evaluation that began in 2015, during which he explored religion, philosophy, and the structures through which people seek meaning. Over time, these inquiries evolved into a broader examination of memory, identity, language, and the narratives that shape human experience.</p>
